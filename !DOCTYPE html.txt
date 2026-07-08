@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futuristic QR Code Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/qr-code-styling/lib/qr-code-styling.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:#08111f;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+color:white;
+
+}
+
+.container{
+
+width:420px;
+padding:30px;
+background:#111827;
+border-radius:20px;
+box-shadow:0 0 30px cyan;
+
+}
+
+h2{
+
+text-align:center;
+margin-bottom:20px;
+color:#00ffff;
+
+}
+
+input,select{
+
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+outline:none;
+border-radius:10px;
+
+}
+
+input[type=color]{
+
+height:50px;
+
+}
+
+button{
+
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+background:#00ffff;
+color:#000;
+font-weight:bold;
+cursor:pointer;
+font-size:16px;
+
+}
+
+button:hover{
+
+background:#00cfcf;
+
+}
+
+#canvas{
+
+margin-top:25px;
+display:flex;
+justify-content:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>QR Code Generator</h2>
+
+<input
+type="text"
+id="url"
+placeholder="https://example.com">
+
+<label>QR Color</label>
+
+<input
+type="color"
+id="color"
+value="#000000">
+
+<label>QR Style</label>
+
+<select id="style">
+
+<option value="square">Square</option>
+<option value="dots">Dots</option>
+<option value="classy">Classy</option>
+
+</select>
+
+<label>Upload Logo</label>
+
+<input
+type="file"
+id="logo"
+accept="image/*">
+
+<button onclick="generateQR()">
+
+Generate QR
+
+</button>
+
+<div id="canvas"></div>
+
+<button onclick="downloadQR()">
+
+Download PNG
+
+</button>
+
+</div>
+
+<script>
+
+let qr;
+
+function generateQR(){
+
+const url=document.getElementById("url").value;
+
+const color=document.getElementById("color").value;
+
+const style=document.getElementById("style").value;
+
+const file=document.getElementById("logo").files[0];
+
+const createQR=(logo)=>{
+
+document.getElementById("canvas").innerHTML="";
+
+qr=new QRCodeStyling({
+
+width:300,
+height:300,
+
+data:url,
+
+image:logo,
+
+dotsOptions:{
+
+color:color,
+
+type:style
+
+},
+
+backgroundOptions:{
+
+color:"#ffffff"
+
+},
+
+imageOptions:{
+
+crossOrigin:"anonymous",
+
+margin:5
+
+}
+
+});
+
+qr.append(document.getElementById("canvas"));
+
+}
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+createQR(e.target.result);
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+else{
+
+createQR("");
+
+}
+
+}
+
+function downloadQR(){
+
+if(qr){
+
+qr.download({
+
+name:"QRCode",
+
+extension:"png"
+
+});
+
+}
+
+else{
+
+alert("Generate QR first.");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
